@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Szukaj Maps</title>
+
+<!-- Leaflet CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+<!-- Leaflet Search Plugin CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css" />
+
+<style>
+  body, html { height: 100%; margin: 0; }
+  #map { width: 100%; height: 100%; }
+  .leaflet-control-geocoder-form input {
+      width: 200px;
+  }
+</style>
+</head>
+<body>
+
+<div id="map"></div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<!-- Leaflet Control Geocoder Plugin -->
+<script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
+<!-- Leaflet Routing Machine for routing (optional) -->
+<script src="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.js"></script>
+
+<script>
+  // Tworzymy mapę i ustawiamy centrum + zoom
+  var map = L.map('map').setView([52.2297, 21.0122], 13); // Warszawa
+
+  // Dodajemy OpenStreetMap jako warstwę
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a>'
+  }).addTo(map);
+
+  // Dodajemy geocoder (wyszukiwanie ulic, miejsc, miast)
+  var geocoder = L.Control.geocoder({
+      defaultMarkGeocode: true
+  }).addTo(map);
+
+  // Funkcja do dodawania markerów po kliknięciu
+  map.on('click', function(e) {
+      var lat = e.latlng.lat.toFixed(5);
+      var lng = e.latlng.lng.toFixed(5);
+      var marker = L.marker([lat, lng]).addTo(map)
+          .bindPopup("Wybrane miejsce:<br>Lat: " + lat + "<br>Lng: " + lng)
+          .openPopup();
+  });
+
+  // Dodajemy kontrolki zoom
+  L.control.zoom({
+      position: 'topright'
+  }).addTo(map);
+
+  // Opcjonalnie: trasowanie między punktami (można aktywować później)
+  // L.Routing.control({
+  //     waypoints: [],
+  //     routeWhileDragging: true
+  // }).addTo(map);
+
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
